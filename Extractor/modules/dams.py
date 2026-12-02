@@ -24,6 +24,28 @@ async def fetch_json_post(session, url, data=None, headers=None):
         logging.error(f"Error fetching JSON from {url}: {e}")
     return None
 
+def extract_auth_token(payload):
+    token_keys = {
+        "jwt", "jwttoken", "authtoken", "authcode", "damstoken",
+        "damstokken", "accesstoken", "token", "authorization"
+    }
+
+    if isinstance(payload, dict):
+        for key, value in payload.items():
+            normalized_key = re.sub(r"[^a-z0-9]", "", str(key).lower())
+            if normalized_key in token_keys and isinstance(value, str) and value.strip():
+                return value.strip()
+        for value in payload.values():
+            token = extract_auth_token(value)
+            if token:
+                return token
+    elif isinstance(payload, list):
+        for value in payload:
+            token = extract_auth_token(value)
+            if token:
+                return token
+    return None
+
 async def process_dams(bot: Client, m: Message, user_id: int):
     loop = asyncio.get_event_loop()
     CONNECTOR = aiohttp.TCPConnector(limit=100, loop=loop)
@@ -81,7 +103,7 @@ async def process_dams(bot: Client, m: Message, user_id: int):
             return
 
         data_payload = verify_resp.get("data", {})
-        jwt_token = verify_resp.get("jwt") or verify_resp.get("auth_code") or data_payload.get("dams_tokken")
+        jwt_token = extract_auth_token(verify_resp)
         
         if not jwt_token:
             await editable.edit("❌ **Auth Error**\n\nLogged in successfully but could not extract JWT token.")
@@ -126,7 +148,7 @@ async def process_dams(bot: Client, m: Message, user_id: int):
         caption = (
             f"🎓 <b>DAMS ALL COURSES</b> 🎓\n\n"
             f"📚 <b>TOTAL COURSES:</b> {len(batches)}\n\n"
-            f"<code>╾───• @PRO_TXT_EXTRATOR_BOT •───╼</code>\n\n"
+            f"<code>╾───• @Extractor •───╼</code>\n\n"
             "Send the index number to download course"
         )
         

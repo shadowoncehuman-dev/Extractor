@@ -90,7 +90,7 @@ async def civil_guru(app, message):
         caption = (
             f"🎓 <b>CIVIL GURUJI COURSES</b> 🎓\n\n"
             f"📚 <b>TOTAL COURSES:</b> {len(courses_data)}\n\n"
-            f"<code>╾───• @PRO_TXT_EXTRATOR_BOT •───╼</code>\n\n"
+            f"<code>╾───• @Extractor •───╼</code>\n\n"
             "Send the index number to download course"
         )
         

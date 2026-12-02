@@ -54,7 +54,7 @@ from Extractor.html_converter.bot import handle_txt2html, show_txt2html_help
 from bs4 import BeautifulSoup
 import base64
 
-thumb_path = "Extractor/thumbs/txt-5.jpg"
+thumb_path = "Extractor/thumbs/bot.jpg"
 THREADPOOL = ThreadPoolExecutor(max_workers=2000)
 TIMEOUT = 300  # 5 minutes timeout
 
@@ -1086,7 +1086,7 @@ async def html_to_text_command(client: Client, message: Message):
         await message.reply_document(
             txt_path,
             thumb=thumb_path if thumb_path else None,
-            caption="<blockquote>✅ HTML converted to text format\n🔓 All URLs have been decoded\n\n🤖 @IFSAshuAbhiBot </blockquote>"
+            caption="<blockquote>✅ HTML converted to text format\n🔓 All URLs have been decoded\n\n🤖 @Extractor </blockquote>"
         )
         
         # Cleanup

@@ -61,7 +61,7 @@ async def jchemistry(app: Client, m, user_id=None):
             caption = (
                 f"🎓 <b>J CHEMISTRY COURSES</b> 🎓\n\n"
                 f"📚 <b>TOTAL COURSES:</b> {len(bundles)}\n\n"
-                f"<code>╾───• @PRO_TXT_EXTRATOR_BOT •───╼</code>\n\n"
+                f"<code>╾───• @Extractor •───╼</code>\n\n"
                 "Send the index number to download course"
             )
             

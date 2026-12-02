@@ -474,7 +474,7 @@ async def show_videocrypt_apps(client, message: Message):
 
 
 
-        "**VideoCrypt Extractor Hub**\nSelect an App from the list below to begin:\n*(Note: Extraction modules for these will be added soon)*",
+        "**Extractor**\nSelect an App from the list below to begin:\n*(Note: Extraction modules for these will be added soon)*",
 
 
 
