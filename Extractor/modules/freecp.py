@@ -10,6 +10,7 @@ from concurrent.futures import ThreadPoolExecutor
 from Extractor import app
 from config import PREMIUM_LOGS
 import config
+from Extractor.html_converter.bot import categorize_urls, extract_names_and_urls, generate_html
 from pyrogram import Client, filters, idle
 from pyrogram.types import Message
 # from pyrogram.errors import ListenerTimeout
@@ -110,6 +111,10 @@ async def process_cpwp_url(url_val: str, name: str, session: aiohttp.ClientSessi
     """Process video URLs"""
     try:
         if url_val.endswith(('.m3u8', '.mp4', '.mpd')):
+            if "classplusapp.com" in url_val:
+                signed_url = await fetch_cpwp_signed_url(url_val, name, session, headers)
+                if signed_url:
+                    url_val = signed_url
             return f"{name}:{url_val}\n"
             
         # For special cases like testbook or drm content
@@ -552,6 +557,11 @@ async def process_cpwp(bot: Client, m: Message, user_id: int):
                                     with open(batch_filename, 'w', encoding='utf-8') as f:
                                         f.write(content)
 
+                                    html_filename = f"{clean_batch_name}_{batch_index}_KiraDevs.html"
+                                    html_urls = extract_names_and_urls(content)
+                                    html_videos, html_pdfs, html_others = categorize_urls(html_urls)
+                                    generate_html(html_filename, html_videos, html_pdfs, html_others)
+
                                     end_time = time.time()
                                     response_time = end_time - start_time
                                     minutes = int(response_time // 60)
@@ -584,6 +594,12 @@ async def process_cpwp(bot: Client, m: Message, user_id: int):
                                                 thumb=thumb_path,
                                                 file_name=f"{clean_batch_name}_{batch_index}.txt"
                                             )
+
+                                        await m.reply_document(
+                                            document=html_filename,
+                                            caption="Professional Kira Devs HTML player generated. Open it in a browser to play lectures.",
+                                            file_name=html_filename
+                                        )
                                             
                                         # Add summary message that stays for 5 seconds
                                         summary_msg = await m.reply_text(
@@ -614,6 +630,7 @@ async def process_cpwp(bot: Client, m: Message, user_id: int):
                                         try:
                                             os.remove(batch_filename)
                                             os.remove(original_filename)
+                                            os.remove(html_filename)
                                             if thumb_path and os.path.exists(thumb_path):
                                                 os.remove(thumb_path)
                                         except:

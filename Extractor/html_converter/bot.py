@@ -794,24 +794,14 @@ def generate_html(file_name, videos, pdfs, others):
     </div>
     <div class="container-fluid py-5 text-center">
         <h1 class="brand-title mb-4">
-<a href="https://t.me/Extractor" style="text-decoration: none; color: inherit;">
-  <i class="fas fa-bolt"></i> ༄ᶦᶰᵈआशु࿐❥◉🇮🇳™<i class="fas fa-bolt"></i>
-</a>
+<span><i class="fas fa-code"></i> KIRA DEVS <i class="fas fa-code"></i></span>
 
                 </h1>
         <h2 class="header-title mb-4">{file_name_without_extension}</h2>
         <p class="lead">
-<a href="https://t.me/Extractor" style="text-decoration: none; color: inherit;">
   <span class="badge bg-primary me-2">
-    <i class="fas fa-robot"></i> Join @Extractor
+    <i class="fas fa-play-circle"></i> KIRA DEVS PLAYER
   </span>
-</a>
-
-            <a href="http://t.me/nothing_saini" class="text-decoration-none">
-                <span class="badge bg-warning">
-                    <i class="fas fa-bolt"></i>༄ᶦᶰᵈआशु࿐❥◉🇮🇳™
-                </span>
-            </a>
         </p>
     </div>
     """
@@ -1071,17 +1061,27 @@ def generate_html(file_name, videos, pdfs, others):
             });
         }
         
-        function loadVideo(url) {
-            const source = { type: 'video' };
+         let hlsInstance = null;
+
+         function loadVideo(url) {
+             const source = { type: 'video' };
+
+             if (hlsInstance) {
+                 hlsInstance.destroy();
+                 hlsInstance = null;
+             }
             
             if (url.includes('.m3u8')) {
-                if (Hls.isSupported()) {
-                    const hls = new Hls();
-                    hls.loadSource(url);
-                    hls.attachMedia(player.media);
-                    hls.on(Hls.Events.MANIFEST_PARSED, () => {
-                        player.play();
-                    });
+                 if (Hls.isSupported()) {
+                     hlsInstance = new Hls({ enableWorker: true, lowLatencyMode: false });
+                     hlsInstance.loadSource(url);
+                     hlsInstance.attachMedia(player.media);
+                     hlsInstance.on(Hls.Events.MANIFEST_PARSED, () => {
+                         player.play();
+                     });
+                     hlsInstance.on(Hls.Events.ERROR, (_event, data) => {
+                         if (data.fatal) showToast('This lecture stream is unavailable or expired.', 'error');
+                     });
                 } else if (player.media.canPlayType('application/vnd.apple.mpegurl')) {
                     source.src = url;
                     source.type = 'application/x-mpegURL';
@@ -1218,7 +1218,7 @@ async def handle_txt2html(client: Client, message: Message):
         
         # Save HTML file with @Extractor suffix
         base_name = os.path.splitext(file_name)[0]
-        html_file_name = f"{base_name}_@Extractor .html"
+        html_file_name = f"{base_name}_KiraDevs.html"
         html_file_path = os.path.join(os.path.dirname(file_path), html_file_name)
         
         with open(html_file_path, "w", encoding='utf-8') as f:
@@ -1234,7 +1234,7 @@ async def handle_txt2html(client: Client, message: Message):
             "• 📄 ᴘᴅꜰ ᴅᴏᴡɴʟᴏᴀᴅ ꜱᴜᴘᴘᴏʀᴛ\n"
             "• ✨ ʙᴇᴀᴜᴛɪꜰᴜʟ ᴀɴɪᴍᴀᴛɪᴏɴꜱ\n"
             "• 🧭 ꜰʟᴏᴀᴛɪɴɢ ᴄᴏɴᴛʀᴏʟꜱ\n"
-            "• 🚀 𝗘𝘅𝘁𝗿𝗮𝗰𝘁𝗲𝗱 𝗕𝘆 ➤ <a href='https://t.me/Extractor'><i>༄ᶦᶰᵈआशु࿐❥◉🇮🇳™</i> </a>",
+             "• ⚡ KIRA DEVS professional player",
     file_name=html_file_name
 )
 
@@ -1261,5 +1261,5 @@ async def show_txt2html_help(client: Client, message: Message):
         "<blockquote>• ꜱᴍᴀʀᴛ ꜱᴇᴀʀᴄʜ ꜰᴜɴᴄᴛɪᴏɴᴀʟɪᴛʏ 🔎</blockquote>\n"
         "<blockquote>• ʀᴇꜱᴘᴏɴꜱɪᴠᴇ ᴅᴇꜱɪɢɴ 📱</blockquote>\n"
         "<b>📩 ꜱᴇɴᴅ ᴀ .ᴛxᴛ ꜰɪʟᴇ ᴛᴏ ɢᴇᴛ ꜱᴛᴀʀᴛᴇᴅ!</b>\n"
-        " 🚀 𝗘𝘅𝘁𝗿𝗮𝗰𝘁𝗲𝗱 𝗕𝘆 ➤ <a href='https://t.me/Extractor'><i>༄ᶦᶰᵈआशु࿐❥◉🇮🇳™</i> </a>"
+         " ⚡ KIRA DEVS professional player"
     )
