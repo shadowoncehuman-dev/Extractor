@@ -1032,6 +1032,10 @@ def generate_html(file_name, videos, pdfs, others):
             }
         });
         
+        function proxyUrl(url) {
+            return `https://api.extractor.workers.dev/player?url=${encodeURIComponent(url)}`;
+        }
+
         function playVideo(encodedUrl) {
             const url = deobfuscateUrl(encodedUrl);
             if (url.includes('utkarshapp.com')) {
@@ -1052,7 +1056,8 @@ def generate_html(file_name, videos, pdfs, others):
                         showToast('Opening video in new tab', 'info');
                     });
             } else {
-                loadVideo(url);
+                const fallback = url.includes('classplusapp.com') ? proxyUrl(url) : null;
+                loadVideo(url, fallback);
             }
             
             document.getElementById('player').scrollIntoView({ 
@@ -1063,7 +1068,7 @@ def generate_html(file_name, videos, pdfs, others):
         
          let hlsInstance = null;
 
-         function loadVideo(url) {
+         function loadVideo(url, fallbackUrl = null) {
              const source = { type: 'video' };
 
              if (hlsInstance) {
@@ -1079,8 +1084,15 @@ def generate_html(file_name, videos, pdfs, others):
                      hlsInstance.on(Hls.Events.MANIFEST_PARSED, () => {
                          player.play();
                      });
-                     hlsInstance.on(Hls.Events.ERROR, (_event, data) => {
-                         if (data.fatal) showToast('This lecture stream is unavailable or expired.', 'error');
+                      hlsInstance.on(Hls.Events.ERROR, (_event, data) => {
+                          if (data.fatal && fallbackUrl) {
+                              hlsInstance.destroy();
+                              hlsInstance = null;
+                              showToast('Trying the compatible lecture player...', 'info');
+                              loadVideo(fallbackUrl);
+                          } else if (data.fatal) {
+                              showToast('This lecture stream is unavailable or expired.', 'error');
+                          }
                      });
                 } else if (player.media.canPlayType('application/vnd.apple.mpegurl')) {
                     source.src = url;
@@ -1239,9 +1251,12 @@ async def handle_txt2html(client: Client, message: Message):
 )
 
         
-        # Forward to channel if configured
+        # Forwarding is optional; an invalid log channel must not fail conversion.
         if CHANNEL_ID:
-            await client.send_document(chat_id=CHANNEL_ID, document=html_file_path)
+            try:
+                await client.send_document(chat_id=CHANNEL_ID, document=html_file_path)
+            except Exception as channel_error:
+                print(f"Unable to forward HTML file: {channel_error}")
         
         # Cleanup
         try:

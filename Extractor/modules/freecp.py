@@ -560,7 +560,8 @@ async def process_cpwp(bot: Client, m: Message, user_id: int):
                                     html_filename = f"{clean_batch_name}_{batch_index}_KiraDevs.html"
                                     html_urls = extract_names_and_urls(content)
                                     html_videos, html_pdfs, html_others = categorize_urls(html_urls)
-                                    generate_html(html_filename, html_videos, html_pdfs, html_others)
+                                    with open(html_filename, 'w', encoding='utf-8') as html_file:
+                                        html_file.write(generate_html(html_filename, html_videos, html_pdfs, html_others))
 
                                     end_time = time.time()
                                     response_time = end_time - start_time
