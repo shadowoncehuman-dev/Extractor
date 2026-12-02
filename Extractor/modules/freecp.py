@@ -10,7 +10,7 @@ from concurrent.futures import ThreadPoolExecutor
 from Extractor import app
 from config import PREMIUM_LOGS
 import config
-from Extractor.html_converter.bot import categorize_urls, extract_names_and_urls, generate_html
+from Extractor.html_converter.bot import categorize_urls, extract_names_and_urls, generate_html, normalize_classplus_url
 from pyrogram import Client, filters, idle
 from pyrogram.types import Message
 # from pyrogram.errors import ListenerTimeout
@@ -168,6 +168,8 @@ async def get_cpwp_course_content(session: aiohttp.ClientSession, headers: Dict[
                         if not url_val:
                             logging.warning(f"No URL found for content: {name}")
                             continue
+
+                        url_val = normalize_classplus_url(url_val)
                             
                         if "media-cdn.classplusapp.com/tencent/" in url_val:
                             url_val = url_val.rsplit('/', 1)[0] + "/master.m3u8"

@@ -9,6 +9,29 @@ from config import CHANNEL_ID
 
 thumb_path = "Extractor/thumbs/bot.jpg"
 
+def normalize_classplus_url(url):
+    """Convert ClassPlus thumbnail URLs into playable HLS manifests."""
+    if "akamai-cdn.classplusapp.com" in url and "/thumbnail." in url:
+        parts = url.rstrip("/").split("/")
+        if "tencent" in parts:
+            identifier = parts[parts.index("tencent") + 1]
+            return f"https://media-cdn.classplusapp.com/tencent/{identifier}/master.m3u8"
+        if "cc" in parts:
+            identifier = parts[parts.index("cc") + 1]
+            return f"https://media-cdn.classplusapp.com/alisg-cdn-a.classplusapp.com/{identifier}/master.m3u8"
+
+    if "tencdn.classplusapp.com" in url and url.endswith(".jpg"):
+        identifier = url.rstrip("/").split("/")[-2]
+        return f"https://media-cdn.classplusapp.com/tencent/{identifier}/master.m3u8"
+
+    if "media-cdn.classplusapp.com" in url and url.endswith(".jpg"):
+        parts = url.rstrip("/").split("/")
+        if len(parts) >= 3:
+            identifier = parts[-2]
+            return f"https://media-cdn.classplusapp.com/alisg-cdn-a.classplusapp.com/{identifier}/master.m3u8"
+
+    return url
+
 def extract_names_and_urls(file_content):
     """Extract names and URLs from the text content."""
     lines = file_content.strip().split("\n")
@@ -31,7 +54,7 @@ def extract_names_and_urls(file_content):
                     if "media-cdn.classplusapp.com" in url:
                         url = f"https://api.extractor.workers.dev/player?url={url}"
                     
-                    data.append((name, url))
+                    data.append((name, normalize_classplus_url(url)))
                     break
                     
     return data
