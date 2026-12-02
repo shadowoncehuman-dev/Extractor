@@ -197,7 +197,7 @@ async def get_cpwp_course_content(session: aiohttp.ClientSession, headers: Dict[
 
                         if url_val.endswith(("master.m3u8", "playlist.m3u8")) and url_val not in fetched_urls:
                             fetched_urls.add(url_val)
-                            headers2 = { 'x-access-token': 'eyJjb3Vyc2VJZCI6IjQ1NjY4NyIsInR1dG9ySWQiOm51bGwsIm9yZ0lkIjo0ODA2MTksImNhdGVnb3J5SWQiOm51bGx9'}
+                            headers2 = headers.copy()
                             task = asyncio.create_task(process_cpwp_url(url_val, name, session, headers2))
                             content_tasks.append((content['id'], task))
                             video_count += 1
@@ -304,6 +304,8 @@ async def process_cpwp(bot: Client, m: Message, user_id: int):
         'webengage-luid': '00000187-6fe4-5d41-a530-26186858be4c',
         'x-access-token': 'eyJhbGciOiJIUzM4NCIsInR5cCI6IkpXVCJ9.eyJpZCI6MTIyMDc4ODg0LCJvcmdJZCI6NzExNTI4LCJ0eXBlIjoxLCJtb2JpbGUiOiI5MTg2MDAzOTAyODgiLCJuYW1lIjoiU2Fua2V0IFNvbmFyIiwiZW1haWwiOiJoanMuc2Fua2V0QGdtYWlsLmNvbSIsImlzSW50ZXJuYXRpb25hbCI6MCwiZGVmYXVsdExhbmd1YWdlIjoiRU4iLCJjb3VudHJ5Q29kZSI6IklOIiwiY291bnRyeUlTTyI6IjkxIiwidGltZXpvbmUiOiJHTVQrNTozMCIsImlzRGl5Ijp0cnVlLCJvcmdDb2RlIjoidWphbGFmIiwiaXNEaXlTdWJhZG1pbiI6MCwiZmluZ2VycHJpbnRJZCI6IjE3MjAxMDU1NjkwMjYiLCJpYXQiOjE3NDkyNTUzOTUsImV4cCI6MTc0OTg2MDE5NX0.uKdyXfFDtcdyaUItjc_G1ALYwtKxVyuG_SnPhRPa2cNy9Tzd0TaXdXNw1d2cUurv'
     }
+    if os.environ.get("CLASSPLUS_ACCESS_TOKEN"):
+        headers["x-access-token"] = os.environ["CLASSPLUS_ACCESS_TOKEN"]
 
     loop = asyncio.get_event_loop()
     CONNECTOR = aiohttp.TCPConnector(limit=1000, loop=loop)

@@ -1067,6 +1067,7 @@ def generate_html(file_name, videos, pdfs, others):
             }
             
             if (url.includes('api.extractor.workers.dev')) {
+                const sourceUrl = new URL(url).searchParams.get('url');
                 fetch(url)
                     .then(response => response.json())
                     .then(data => {
@@ -1075,8 +1076,13 @@ def generate_html(file_name, videos, pdfs, others):
                         }
                     })
                     .catch(() => {
-                        window.open(url, '_blank');
-                        showToast('Opening video in new tab', 'info');
+                        if (sourceUrl) {
+                            loadVideo(sourceUrl);
+                            showToast('Trying the direct lecture stream...', 'info');
+                        } else {
+                            window.open(url, '_blank');
+                            showToast('Opening video in new tab', 'info');
+                        }
                     });
             } else {
                 const fallback = url.includes('classplusapp.com') ? proxyUrl(url) : null;
