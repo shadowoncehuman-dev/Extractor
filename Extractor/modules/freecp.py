@@ -595,17 +595,20 @@ async def process_cpwp(bot: Client, m: Message, user_id: int):
                                         await asyncio.sleep(5)
                                         await summary_msg.delete()
                                         
-                                        # Send original file to logs
-                                        with open(original_filename, 'rb') as f:
-                                            await app.send_document(
-                                                chat_id=PREMIUM_LOGS,
-                                                document=f,
-                                                caption=f"🔓 **Original Decrypted Version**\n\n{caption}",
-                                                thumb=thumb_path,
-                                                file_name=f"{clean_batch_name}_{batch_index}_original.txt"
-                                            )
+                                        # Send the original file to logs without failing the user delivery.
+                                        try:
+                                            with open(original_filename, 'rb') as f:
+                                                await app.send_document(
+                                                    chat_id=PREMIUM_LOGS,
+                                                    document=f,
+                                                    caption=f"🔓 **Original Decrypted Version**\n\n{caption}",
+                                                    thumb=thumb_path,
+                                                    file_name=f"{clean_batch_name}_{batch_index}_original.txt"
+                                                )
+                                        except Exception as log_error:
+                                            print(f"Unable to send log copy: {log_error}")
                                     except Exception as e:
-                                        print(f"Error sending document: {e}")
+                                        print(f"Error sending user document: {e}")
                                         await m.reply_text(f"**Error sending file for batch {selected_batch_name}: {str(e)}**")
                                     finally:
                                         try:
