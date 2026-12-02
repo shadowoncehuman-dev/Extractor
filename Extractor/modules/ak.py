@@ -231,7 +231,7 @@ class AKExtractor:
         batch_info = {}
         
         status_msg = await message.reply_text(
-            "🔹 <b>Extractor</b> 🔹\n\n"
+            "🔹 <b>KIRA DEVS</b> 🔹\n\n"
             "Send login details in this format:\n"
             "📧 <code>email*password</code>\n\n"
             "<i>Example:</i>\n"
@@ -425,7 +425,7 @@ class AKExtractor:
                 f"📅 <b>DATE:</b> {datetime.now().strftime('%Y-%m-%d %H:%M:%S')} IST\n\n"
                 f"📊 <b>CONTENT STATS</b>\n"
                 f"└─ 📁 Total Items: {len(results)}\n\n"
-                f"🚀 <b>Extracted by:</b> {mention}\n\n"
+                f"⚡ <b>KIRA DEVS</b>\n\n"
                 f"<code>╾───• {BOT_TEXT} •───╼</code>"
             )
 

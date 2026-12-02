@@ -65,7 +65,7 @@ async def process_ssc(bot: Client, m: Message, user_id: int):
         caption = (
             f"🎓 <b>SSC PINNACLE COURSES</b> 🎓\n\n"
             f"📚 <b>TOTAL COURSES:</b> {len(batches)}\n\n"
-            f"<code>╾───• @Extractor •───╼</code>\n\n"
+            f"<code>╾───• KIRA DEVS •───╼</code>\n\n"
             "Send the index number to download course"
         )
         
@@ -157,7 +157,7 @@ async def process_ssc(bot: Client, m: Message, user_id: int):
             f"├─ 📁 Total Links: {total_links}\n"
             f"├─ 🎬 Videos: {video_count}\n"
             f"└─ 📄 PDFs: {pdf_count}\n\n"
-            f"🚀 <b>Extracted by</b>: @{(await app.get_me()).username}\n\n"
+            f"⚡ <b>KIRA DEVS</b>\n\n"
             f"<code>╾───• {BOT_TEXT} •───╼</code>"
         )
         

@@ -29,7 +29,7 @@ s = cloudscraper.create_scraper()
 async def classplus_txt(app, message):
     # Step 1: Ask for details
     details = await app.ask(message.chat.id, 
-        "🔹 <b>Extractor</b> 🔹\n\n"
+        "🔹 <b>KIRA DEVS</b> 🔹\n\n"
         "Send **ID & Password** in this format:\n"
         "<code>ORG_CODE*Mobile</code>\n\n"
         "Example:\n"
@@ -503,7 +503,7 @@ async def extract_batch(app, message, org_name, batch_id):
             f"├─ 🎬 Videos: {video_count}\n"
             f"├─ 📄 PDFs: {pdf_count}\n"
             f"└─ 📦 Others: {other_count}\n\n"
-            f"🚀 <b>Extracted by</b>: @{(await app.get_me()).username}\n\n"
+            f"⚡ <b>KIRA DEVS</b>\n\n"
             f"<code>╾───• {BOT_TEXT} •───╼</code>"
         )
 

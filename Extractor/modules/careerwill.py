@@ -142,7 +142,7 @@ async def careerdl(app, message, headers, raw_text2, token, raw_text3, prog, nam
         f"├─ 🎬 Videos: {total_videos}\n"
         f"├─ 📄 PDFs/Notes: {total_notes}\n"
         f"└─ 📦 Total Links: {total_videos + total_notes}\n\n"
-        f"🚀 <b>Extracted by:</b> @{(await app.get_me()).username}\n\n"
+        f"⚡ <b>KIRA DEVS</b>\n\n"
         f"<code>╾───• {BOT_TEXT} •───╼</code>"
     )
 
@@ -174,7 +174,7 @@ async def careerdl(app, message, headers, raw_text2, token, raw_text3, prog, nam
 async def career_will(app: Client, message: Message):
     try:
         welcome_msg = (
-            "🔹 <b>Extractor</b> 🔹\n\n"
+            "🔹 <b>KIRA DEVS</b> 🔹\n\n"
             "Send <b>ID & Password</b> in this format: <code>ID*Password</code>\n\n"
             "<b>Example:</b>\n"
             "- ID*Pass: <code>6969696969*password123</code>\n"

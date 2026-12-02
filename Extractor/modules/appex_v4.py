@@ -210,7 +210,7 @@ async def appex_v5_txt(app, message, api, name, predefined_credentials=None):
     
     login_prompt = (
         "━━━━━━━━━━━━━━━━━━━━━\n"
-        "🎭 <b>Extractor</b> 🎭\n"
+        "🎭 <b>KIRA DEVS</b> 🎭\n"
         "━━━━━━━━━━━━━━━━━━━━━\n\n"
         "📝 <b>ʜᴏᴡ ᴛᴏ ʟᴏɢɪɴ:</b>\n\n"
         "1️⃣ ᴜsᴇ ɪᴅ & ᴘᴀssᴡᴏʀᴅ:\n"
@@ -482,7 +482,7 @@ async def appex_v5_txt(app, message, api, name, predefined_credentials=None):
                         f"⏱ **Tɪᴍᴇ Tᴀᴋᴇɴ** : {elapsed_time:.1f}s\n"
                         f"📅 **Dᴀᴛᴇ** : {time_new}\n"
                         "━━━━━━━━━━━━━━━━━━━━━\n"
-                        "🔰 ᴍᴀɪɴᴛᴀɪɴᴇᴅ ʙʏ @Extractor"
+                        "🔰 KIRA DEVS"
                     )
                 
                     try:

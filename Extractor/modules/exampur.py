@@ -258,7 +258,7 @@ async def exampur_txt(app, message):
                 f"├─ 📄 PDFs: {pdf_count}\n"
                 f"├─ 📑 Documents: {doc_count}\n"
                 f"└─ 🔐 Protected: {drm_count}\n\n"
-                f"🚀 <b>Extracted by:</b> @{(await app.get_me()).username}\n\n"
+                f"⚡ <b>KIRA DEVS</b>\n\n"
                 f"<code>╾───• {BOT_TEXT} •───╼</code>"
             )
 

@@ -99,12 +99,7 @@ async def subscribe(app, message):
 
             except Exception as e:
                 print(f"Link generation failed: {e}")
-                await message.reply_text(
-                    "❗ Please join our updates channel to use the bot.",
-                    reply_markup=InlineKeyboardMarkup([[
-                        InlineKeyboardButton("🤖 ᴊᴏɪɴ ᴜᴘᴅᴀᴛᴇs ᴄʜᴀɴɴᴇʟ 🤖", url="https://t.me/nothing_saini")
-                    ]])
-                )
+                await message.reply_text("❗ Please join the updates channel to use the bot.")
             return 1
 
         except Exception as e:

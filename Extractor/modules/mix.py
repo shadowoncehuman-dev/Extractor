@@ -248,7 +248,7 @@ async def v2_new(app, message, token, userid, hdr1, app_name, raw_text2, api_bas
             f"├─ 🎬 Videos: {video_count}\n"
             f"├─ 📄 PDFs: {pdf_count}\n"
             f"└─ 🔐 Encrypted: {encrypted_count}\n\n"
-            f"🚀 <b>Extracted by:</b> @{(await app.get_me()).username}\n\n"
+            f"⚡ <b>KIRA DEVS</b>\n\n"
             f"<code>╾───• {BOT_TEXT} •───╼</code>"
         )
 
@@ -271,7 +271,7 @@ async def v2_new(app, message, token, userid, hdr1, app_name, raw_text2, api_bas
             f"📊 𝗙𝗶𝗻𝗮𝗹 𝗦𝘁𝗮𝘁𝘂𝘀:\n"
             f"📚 Processed: {total_items} items\n"
             f"📤 File has been uploaded\n\n"
-            f"Thank you for using @Extractor Extractor Pro! 🌟"
+            f"Thank you for using KIRA DEVS! 🌟"
         )
 
     except Exception as e:

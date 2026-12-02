@@ -183,7 +183,7 @@ async def my_pathshala_login(app, message):
                                 f"├─ 🎬 Videos: {video_count}\n"
                                 f"├─ 📄 PDFs: {pdf_count}\n"
                                 f"└─ 📑 Documents: {doc_count}\n\n"
-                                f"🚀 <b>Extracted by:</b> @{(await app.get_me()).username}\n\n"
+                                f"⚡ <b>KIRA DEVS</b>\n\n"
                                 f"<code>╾───• {BOT_TEXT} •───╼</code>"
                             )
 

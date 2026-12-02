@@ -84,7 +84,7 @@ async def adda_command_handler(app, m):
     status_msg = None
     try:
         status_msg = await m.reply_text(
-            "🔹 <b>Extractor</b> 🔹\n\n"
+            "🔹 <b>KIRA DEVS</b> 🔹\n\n"
             "Send login details in this format:\n"
             "📧 <code>email*password</code>\n\n"
             "<i>Example:</i>\n"
@@ -326,7 +326,7 @@ async def adda_command_handler(app, m):
                             f"📅 <b>DATE:</b> {datetime.now(pytz.timezone('Asia/Kolkata')).strftime('%d-%m-%Y %H:%M:%S')} IST\n\n"
                             f"📊 <b>CONTENT STATS</b>\n"
                             f"└─ 📁 Total Items: {total_items}\n\n"
-                            f"🚀 <b>Extracted by:</b> {mention}\n\n"
+                            f"⚡ <b>KIRA DEVS</b>\n\n"
                             f"<code>╾───• {BOT_TEXT} •───╼</code>"
                         )
 
